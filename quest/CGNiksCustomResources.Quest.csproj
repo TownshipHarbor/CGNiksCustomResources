@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <AssemblyName>CGNiksCustomResources</AssemblyName>
+    <RootNamespace>CGNiksCustomResources</RootNamespace>
+    <Version>1.0.0</Version>
+    <DefineConstants>QUEST</DefineConstants>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoWarn>$(NoWarn);CS0105</NoWarn>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <LemonNet8 Condition="'$(LemonNet8)' == ''">..\lemon\net8</LemonNet8>
+    <LemonProxies Condition="'$(LemonProxies)' == ''">..\lemon\Il2CppAssemblies</LemonProxies>
+    <SyncLibQuest Condition="'$(SyncLibQuest)' == ''">..\lib\SyncLib.dll</SyncLibQuest>
+    <MateriaLibQuest Condition="'$(MateriaLibQuest)' == ''">..\lib\MateriaLib-Quest.dll</MateriaLibQuest>
+    <CrapiQuest Condition="'$(CrapiQuest)' == ''">..\lib\CustomRecipesAPI.dll</CrapiQuest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\**\*.cs" />
+    <Compile Include="QuestNames.cs" />
+    <EmbeddedResource Include="..\res\android\cgnikscustomresources" LogicalName="CGNiksCustomResources.Resources.cgnikscustomresources" />
+    <EmbeddedResource Include="..\res\android\!cgnikscustomresources" LogicalName="CGNiksCustomResources.Resources.!cgnikscustomresources" />
+    <Reference Include="$(SyncLibQuest)" Private="false" />
+    <Reference Include="$(MateriaLibQuest)" Private="false" />
+    <Reference Include="$(CrapiQuest)" Private="false" />
+    <Reference Include="$(LemonNet8)\MelonLoader.dll;$(LemonNet8)\0Harmony.dll;$(LemonNet8)\Il2CppInterop.Runtime.dll;$(LemonNet8)\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(LemonProxies)\*.dll" Private="false" />
+  </ItemGroup>
+</Project>
