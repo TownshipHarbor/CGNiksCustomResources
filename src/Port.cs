@@ -16,7 +16,7 @@ namespace CGNiksCustomResources
 {
     internal static class Port
     {
-        internal const string Version = "1.0.2";
+        internal const string Version = "1.0.3";
 
         internal const string Release = "v2";
 
