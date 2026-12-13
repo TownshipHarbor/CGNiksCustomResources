@@ -62,7 +62,7 @@ namespace CGNiksCustomResources
             networkEntityBehaviour.entity = networkEntity;
             Il2CppReferenceArray<MonoBehaviour> old = networkEntity.networkEntityBehaviours;
             int n = old == null ? 0 : old.Length;
-            Il2CppReferenceArray<MonoBehaviour> behaviours = new Il2CppReferenceArray<MonoBehaviour>(n + 1);
+            Il2CppReferenceArray<MonoBehaviour> behaviours = Refs<MonoBehaviour>(n + 1);
             for (int i = 0; i < n; i++)
                 behaviours[i] = old[i];
             behaviours[n] = networkEntityBehaviour;
@@ -87,11 +87,19 @@ namespace CGNiksCustomResources
             breakOnImpact.hitVelocitySquared = hitVelocitySquared;
         }
 
+        static Il2CppReferenceArray<T> Refs<T>(int n) where T : Il2CppSystem.Object
+        {
+            Il2CppSystem.Array made = Il2CppSystem.Array.CreateInstance(Il2CppType.Of<T>(), n);
+            if (made == null)
+                throw new InvalidOperationException("could not make an array of " + n + " " + typeof(T).Name);
+            return new Il2CppReferenceArray<T>(made.Pointer);
+        }
+
         internal static Il2CppReferenceArray<Renderer> Renderers(GameObject go)
         {
             Il2CppArrayBase<Component> found = go.GetComponentsInChildren(Il2CppType.Of<Renderer>());
             int n = found == null ? 0 : found.Length;
-            Il2CppReferenceArray<Renderer> renderers = new Il2CppReferenceArray<Renderer>(n);
+            Il2CppReferenceArray<Renderer> renderers = Refs<Renderer>(n);
             for (int i = 0; i < n; i++)
                 renderers[i] = found[i].TryCast<Renderer>();
             return renderers;
